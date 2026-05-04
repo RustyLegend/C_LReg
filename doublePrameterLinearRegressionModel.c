@@ -1,6 +1,6 @@
 #include<stdio.h>
 #include<stdlib.h>
-
+#include<math.h>
 #define size 300
 
 float sumOfArray(float arr[])
@@ -21,6 +21,36 @@ float *multiplyTwo1DArray(float x[], float y[], float xy[])
     }
 
     return xy;
+}
+
+float variance(float arr[])
+{
+    float mean = sumOfArray(arr)/size;
+    float sos = 0;
+    for(int i = 0 ; i < size ; i++)
+    {
+        sos += pow(arr[i] - mean,2);
+    }
+
+    float var = sos/size;
+
+    return var;
+}
+
+float calculateRSquared(float x[], float y[], float slope, float intercept)
+{
+    float sos = 0;
+    for(int i = 0 ; i < size ; i++)
+    {
+        sos += pow(y[i] - slope*x[i] - intercept,2);
+    }
+
+    float var_wrt_lm = sos/size;
+    float var_wrt_mean = variance(y);
+
+    float RSquared = 1 - (var_wrt_lm/var_wrt_mean);
+
+    return RSquared;
 }
 
 int main()
@@ -99,7 +129,10 @@ int main()
 
     float slope = (x_sum*y_sum - size*xy_sum)/(x_sum*x_sum - size*xSquaredSum);
     float intercept = (y_sum - slope*x_sum)/size;
+    float RSquared = calculateRSquared(x,y,slope,intercept);
 
-    printf("Slope: %f\n",slope);
-    printf("Intercept: %f",intercept);
+    printf("Slope of regression line: %f\n",slope);
+    printf("Intercept of regression line: %f\n",intercept);
+    printf("Correlation coefficient: %f\n",sqrt(RSquared));
+    printf("R^2 (Coefficient of determination): %f",RSquared);
 }
